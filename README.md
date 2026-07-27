@@ -1,75 +1,62 @@
-# React + TypeScript + Vite
+# 🔗 SyncPipeline: SaaS Pipeline Connection Service
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SyncPipeline is a high-throughput data automation pipeline service that bridges external data pipelines directly into CRM ecosystems. Built for modern businesses, it features instant visual metrics, reactive pricing tiers, fluid promotional marquees, and a zero-middleware HubSpot pipeline interface.
 
-Currently, two official plugins are available:
+## 🚀 Core Features & Technical Implementation
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* **📈 Core Infrastructure Metrics:** High-fidelity dashboard arrays that render real-time pipeline bandwidth, latency data, failure rates, and delivery success ratios.
+* **💳 Dynamic Billing Engine:** A sleek pricing selector utilizing structural billing math to instantly toggle views between monthly and annual plans (applying automatically calculated discounts).
+* **🎪 Fluid Testimonial Loop:** Infinite marquee sliders engineered with `framer-motion`, leveraging hardware-accelerated transforms (`x: ["0%", "-50%"]`) for seamless multi-item infinite loops.
+* **📬 Direct HubSpot Integration:** A robust, built-in asynchronous client connection form hooked directly into the official HubSpot CRM API via optimized `axios` network requests.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Architecture & Tech Stack
 
-## Expanding the ESLint configuration
+* **Frontend Engine:** React.js + Vite (optimized single-page build lifecycle)
+* **Animation Matrix:** `framer-motion` (for layout transitions and infinite marquee math)
+* **HTTP Client:** `axios` (configured with strict timeout layers and request retry patterns)
+* **Styling Layer:** Tailwind CSS (utility-first flexbox/grid layout system)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🔒 Production Security Note (Crucial)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+To protect your system architecture, **never expose your private HubSpot API Bearer Token in your client-side source code.** 
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Because this project is built on standard React/Vite, compiling code embeds raw keys into the bundle, exposing them to browsers via the Inspect tool. Ensure all production HubSpot requests are piped through an isolated backend proxy or serverless function layer where the token stays protected in environment variables.
 
-```
+---
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🏃‍♂️ Quick Start (Local Development)
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 📋 Prerequisites
+* [Node.js](https://nodejs.org) (v18.0.0 or higher recommended)
+* A valid **HubSpot Private App Access Token**
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 🔧 Installation Steps
 
-```
+1. **Clone the system repository:**
+   ```bash
+   git clone https://github.com
+   cd sync-pipeline-saas
+   ```
+
+2. **Configure your environment architecture:**
+   Create a `.env` file in the root directory:
+   ```text
+   # For local backend/proxy connection configuration
+   VITE_API_PROXY_URL=http://localhost:8000
+   HUBSPOT_ACCESS_TOKEN=your_private_hubspot_token_here
+   ```
+
+3. **Install the dependencies:**
+   ```bash
+   npm install
+   ```
+
+4. **Launch the development environment:**
+   ```bash
+   npm run dev
+   ```
+   *The system will boot instantly at `http://localhost:5173`.*

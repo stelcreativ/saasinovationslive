@@ -13,7 +13,7 @@ export const FaqSection: React.FC = () => {
 
     return (
         <section id="faq" className="max-w-3xl mx-auto px-6 py-20 border-t border-slate-800/60">
-            <h2 className="text-2xl font-bold text-white text-center mb-10">Frequently Addressed Inquiries</h2>
+            <h2 className="text-2xl font-bold text-white text-center mb-10">Frequently Addressed Inquiries.</h2>
             <div className="space-y-4">
                 {faqs.map((faq, index) => (
                     <div key={index} className="bg-slate-800/30 border border-slate-800 rounded-xl overflow-hidden transition-all">

@@ -22,3 +22,26 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+
+# Log files and coverage trees generated during running passes
+coverage/
+.vitest-result/
+*.log
+
+
+# Vite local builder caching layers (Crucial for Vite environments)
+.vite/
+.nuxt/
+
+# TypeScript incremental compilation state maps
+*.tsbuildinfo
+
+# Secret Cloud Keys and Environment Modules (CRITICAL SECURITY)
+.env
+.env.production
+.env.development
+.env.*.local
+
+# Main System & OS cache fallbacks
+Thumbs.db
